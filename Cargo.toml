@@ -1,0 +1,16 @@
+[package]
+name = "ekran-alintisi"
+version = "1.0.0"
+edition = "2024"
+description = "Ekran Alıntısı — Windows 11 Ekran Alıntısı ve Taslak'ın GNOME/Wayland karşılığı (Rust)"
+license = "MIT"
+
+[dependencies]
+eframe = "0.38.1"
+egui = "0.38.1"
+image = "0.25.10"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+
+[profile.release]
+opt-level = 2
