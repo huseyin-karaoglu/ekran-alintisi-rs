@@ -30,6 +30,17 @@ pub struct Palette {
     pub icon: u32,
     pub canvas_bg: u32,
     pub canvas_frame: u32,
+    pub handle: u32,
+    pub handle_hover: u32,
+    pub slider_border: u32,
+    pub checker_a: u32,
+    pub checker_b: u32,
+    pub hero_win: u32,
+    pub hero_bar: u32,
+    pub hero_line: u32,
+    pub hero_edge: u32,
+    pub ring_alpha: u8,
+    pub sel_alpha: u8,
 }
 
 pub const DARK: Palette = Palette {
@@ -57,6 +68,17 @@ pub const DARK: Palette = Palette {
     icon: 0xeaeaea,
     canvas_bg: 0x1b1b1b,
     canvas_frame: 0x2e2e2e,
+    handle: 0x5a5a5a,
+    handle_hover: 0x6f6f6f,
+    slider_border: 0x555555,
+    checker_a: 0x3a3a3a,
+    checker_b: 0x4a4a4a,
+    hero_win: 0x2b2b2b,
+    hero_bar: 0x3d3d3d,
+    hero_line: 0x454545,
+    hero_edge: 0x5a5a5a,
+    ring_alpha: 26,
+    sel_alpha: 34,
 };
 
 pub const LIGHT: Palette = Palette {
@@ -84,6 +106,17 @@ pub const LIGHT: Palette = Palette {
     icon: 0x2b2b2b,
     canvas_bg: 0xdcdcdc,
     canvas_frame: 0xc9c9c9,
+    handle: 0xb4b4b4,
+    handle_hover: 0x8f8f8f,
+    slider_border: 0x9a9a9a,
+    checker_a: 0xe9e9e9,
+    checker_b: 0xf7f7f7,
+    hero_win: 0xffffff,
+    hero_bar: 0xececec,
+    hero_line: 0xd0d0d0,
+    hero_edge: 0xb3b3b3,
+    ring_alpha: 30,
+    sel_alpha: 40,
 };
 
 pub fn theme_label(t: &str) -> &'static str {
@@ -127,6 +160,13 @@ pub fn color(hex: u32) -> Color32 {
         (hex & 0xff) as u8,
         255,
     )
+}
+
+/// "#rrggbb" dizgesini renge çevirir.
+pub fn hex(s: &str) -> Color32 {
+    let h = s.trim_start_matches('#');
+    let v = u32::from_str_radix(h, 16).unwrap_or(0);
+    color(v)
 }
 
 pub fn color_alpha(hex: u32, alpha: u8) -> Color32 {
@@ -195,6 +235,45 @@ impl Palette {
     }
     pub fn canvas_bg(&self) -> Color32 {
         color(self.canvas_bg)
+    }
+    pub fn canvas_frame(&self) -> Color32 {
+        color(self.canvas_frame)
+    }
+    pub fn disabled_bg(&self) -> Color32 {
+        color(self.disabled_bg)
+    }
+    pub fn badge_bg(&self) -> Color32 {
+        color(self.badge_bg)
+    }
+    pub fn recbar_bg(&self) -> Color32 {
+        color(self.recbar_bg)
+    }
+    pub fn handle(&self) -> Color32 {
+        color(self.handle)
+    }
+    pub fn handle_hover(&self) -> Color32 {
+        color(self.handle_hover)
+    }
+    pub fn checker_a(&self) -> Color32 {
+        color(self.checker_a)
+    }
+    pub fn checker_b(&self) -> Color32 {
+        color(self.checker_b)
+    }
+    pub fn hero_win(&self) -> Color32 {
+        color(self.hero_win)
+    }
+    pub fn hero_bar(&self) -> Color32 {
+        color(self.hero_bar)
+    }
+    pub fn hero_line(&self) -> Color32 {
+        color(self.hero_line)
+    }
+    pub fn hero_edge(&self) -> Color32 {
+        color(self.hero_edge)
+    }
+    pub fn accent_alpha(&self, a: u8) -> Color32 {
+        color_alpha(self.accent, a)
     }
 }
 

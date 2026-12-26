@@ -239,6 +239,32 @@ impl Settings {
 
     // --- klasörler ---------------------------------------------------------
 
+    /// Kısayol ayarı tanımlı mı (`keys` sözlüğünde anahtar var mı).
+    pub fn has_key(&self, sid: &str) -> bool {
+        self.get("keys").get(sid).is_some()
+    }
+
+    /// Kısayol dizisi ("" = kapalı ya da tanımsız).
+    pub fn get_key(&self, sid: &str) -> String {
+        self.get("keys").get(sid).and_then(|v| v.as_str()).map(String::from).unwrap_or_default()
+    }
+
+    pub fn set_key(&mut self, sid: &str, value: &str) {
+        let mut m = self.get("keys").as_object().cloned().unwrap_or_default();
+        if value.is_empty() {
+            m.remove(sid);
+        } else {
+            m.insert(sid.to_string(), serde_json::json!(value));
+        }
+        self.set("keys", serde_json::Value::Object(m));
+    }
+
+    pub fn remove_key(&mut self, sid: &str) {
+        let mut m = self.get("keys").as_object().cloned().unwrap_or_default();
+        m.remove(sid);
+        self.set("keys", serde_json::Value::Object(m));
+    }
+
     pub fn snips_dir(&self) -> PathBuf {
         let p = expand_user(&self.get_str("snips_dir"));
         let _ = fs::create_dir_all(&p);
@@ -407,7 +433,7 @@ pub mod formatted_now {
     pub fn local_now() -> Now {
         let secs = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs() as i64).unwrap_or(0);
         let mut tm: libc_tm = unsafe { std::mem::zeroed() };
-        let t = secs as libc_time_t;
+        let t = secs as LibcTimeT;
         unsafe {
             localtime_r(&t, &mut tm);
         }
@@ -436,10 +462,10 @@ pub mod formatted_now {
         tm_zone: *const i8,
     }
 
-    type libc_time_t = i64;
+    type LibcTimeT = i64;
 
     unsafe extern "C" {
-        fn localtime_r(timep: *const libc_time_t, result: *mut libc_tm) -> *mut libc_tm;
+        fn localtime_r(timep: *const LibcTimeT, result: *mut libc_tm) -> *mut libc_tm;
     }
 }
 

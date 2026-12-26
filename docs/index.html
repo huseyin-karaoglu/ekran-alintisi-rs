@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ekran Alıntısı — Rust sürümü</title>
+<meta name="description" content="Windows 11 Ekran Alıntısı Aracı'nın GNOME/Wayland karşılığı — Rust ile yazılmış tek dosyalık (34 MB) uygulama.">
+<style>
+  :root { --bg:#16181d; --card:#1e2129; --bd:#2e3340; --tx:#e8eaf0; --tx2:#a8aebb; --ac:#60cdff; --ok:#3ddc97; --wn:#ffb900; --rs:#ee6c4d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#101216; color:var(--tx); font:15px/1.6 "Inter","Ubuntu","Cantarell",system-ui,sans-serif; }
+  a { color:var(--ac); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:1060px; margin:0 auto; padding:0 24px; }
+  header { background:linear-gradient(180deg,#1b2a33 0%,#16181d 100%); border-bottom:1px solid var(--bd); }
+  .top { display:flex; align-items:center; gap:16px; padding:22px 0 10px; }
+  .top img { width:64px; height:64px; border-radius:14px; }
+  .top h1 { margin:0; font-size:26px; letter-spacing:-0.02em; }
+  .top .tag { color:var(--tx2); font-size:13.5px; margin-top:2px; }
+  nav { display:flex; gap:18px; flex-wrap:wrap; padding:6px 0 16px; font-size:13.5px; }
+  nav a { color:var(--tx2); } nav a:hover { color:var(--ac); }
+  h2 { font-size:19px; margin:34px 0 12px; }
+  h2 .n { color:var(--ac); margin-right:8px; }
+  p { color:#cfd4de; }
+  .hero-cta { display:flex; gap:10px; flex-wrap:wrap; margin:14px 0 6px; }
+  .btn { display:inline-block; padding:9px 16px; border-radius:8px; font-weight:600; font-size:13.5px; border:1px solid var(--bd); color:var(--tx); background:var(--card); }
+  .btn.primary { background:var(--ac); color:#0a0a0a; border-color:var(--ac); }
+  .btn:hover { text-decoration:none; filter:brightness(1.08); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:16px 0; }
+  .stat { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:12px 14px; }
+  .stat b { display:block; font-size:22px; letter-spacing:-0.02em; }
+  .stat span { color:var(--tx2); font-size:12px; }
+  .card { background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:16px 18px; }
+  .shot { border-radius:12px; border:1px solid var(--bd); max-width:100%; display:block; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:760px){ .two { grid-template-columns:1fr; } }
+  table { border-collapse:collapse; width:100%; background:var(--card); border-radius:10px; overflow:hidden; border:1px solid var(--bd); font-size:13.5px; }
+  th { text-align:left; background:#262a35; color:var(--tx2); font-weight:600; padding:8px 10px; font-size:12.5px; }
+  td { padding:7px 10px; border-top:1px solid var(--bd); vertical-align:top; }
+  code { background:#11131a; padding:1px 6px; border-radius:5px; font:12.5px "JetBrains Mono","DejaVu Sans Mono",monospace; color:#cfe6ff; }
+  pre { background:#11131a; border:1px solid var(--bd); border-radius:8px; padding:12px 14px; overflow-x:auto; font:12.5px/1.55 "JetBrains Mono","DejaVu Sans Mono",monospace; color:#d7dbe6; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:20px; font-size:11px; font-weight:700; background:#1b2a33; color:var(--ac); border:1px solid #2a4a5c; margin-right:6px; }
+  .ok { color:var(--ok); } .t { color:var(--wn); }
+  footer { border-top:1px solid var(--bd); margin-top:44px; padding:18px 0 30px; color:var(--tx2); font-size:12.5px; }
+  ul { padding-left:20px; } li { margin:3px 0; color:#cfd4de; }
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+  <div class="top">
+    <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fd3ff"/><stop offset="1" stop-color="#2a8fd8"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="14" fill="url(#g)"/><rect x="14" y="12" width="30" height="24" rx="4" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M29 18v12M23 24h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="42" cy="43" r="8" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M48 49l8 8" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>
+    <div>
+      <h1>Ekran Alıntısı <span style="font-size:13px;font-weight:500;color:var(--rs)">Rust sürümü</span></h1>
+      <div class="tag">Windows 11 Ekran Alıntısı Aracı'nın GNOME/Wayland karşılığı — Türkçe arayüz, tek ikili, 0 bağımlılık</div>
+    </div>
+  </div>
+  <nav>
+    <a href="#ozellikler">Özellikler</a>
+    <a href="#kurulum">Kurulum</a>
+    <a href="#gereksinimler">Gereksinimler</a>
+    <a href="#ekranlar">Ekranlar</a>
+    <a href="#boyut">Boyutlar</a>
+    <a href="#karsilastirma">Python ↔ Rust</a>
+    <a href="raporlar/dagitim-raporu.html">Dağıtım raporu</a>
+    <a href="raporlar/karsilastirma-raporu.html">Karşılaştırma raporu</a>
+    <a href="https://github.com/huseyin-karaoglu/ekran-alintisi-rs">GitHub</a>
+  </nav>
+</div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <div class="hero-cta">
+    <a class="btn primary" href="https://github.com/huseyin-karaoglu/ekran-alintisi-rs/releases/latest">⬇ .deb indir (8,5 MB)</a>
+    <a class="btn" href="https://github.com/huseyin-karaoglu/ekran-alintisi-rs/releases/latest">AppImage / kaynak</a>
+    <a class="btn" href="https://github.com/huseyin-karaoglu/ekran-alintisi-rs">Kaynak kod</a>
+  </div>
+  <div class="grid">
+    <div class="stat"><b>8,5 MB</b><span>.deb indirme</span></div>
+    <div class="stat"><b>34 MB</b><span>kurulu disk</span></div>
+    <div class="stat"><b>1 dosya</b><span>tek ikili · Python yok</span></div>
+    <div class="stat"><b>0 bağımlılık</b><span>iç kütüphane gerekmez</span></div>
+    <div class="stat"><b>20/20</b><span>cargo test</span></div>
+    <div class="stat"><b>GNOME 45+</b><span>Wayland + XWayland</span></div>
+  </div>
+</section>
+
+<h2 id="ozellikler"><span class="n">01</span>Özellikler</h2>
+<div class="two">
+<div class="card">
+  <p><span class="pill">Alıntı</span>Dikdörtgen · Serbest biçimli · Pencere · Tam ekran · Uygulamadan alıntı · Gecikme (0/1/3/5/10 sn) — saydam canlı katman, büyüteç, yapışma, iki tıklamayla seçim.</p>
+  <p><span class="pill">Düzenleyici</span>Kalem, vurgulayıcı, dikdörtgen, elips, ok, redaksiyon, metin, kırp, döndür; geri al / yinele; Kaydet · Kopyala · Farklı kaydet · Görsel ara · OCR.</p>
+  <p><span class="pill">Ekran kaydı</span>Bölge / pencere / tam ekran · 3-2-1 geri sayım hapı · kayıt çubuğu (Duraklat · Durdur · Sonlandır) kaydedilen alanın dışında · mp4/webm/mkv/mov/avi · ses: mikrofon / sistem / ikisi · GIF'e çevir.</p>
+</div>
+<div class="card">
+  <p><span class="pill">Renk seçici</span>Saydam katman, imlecin yanında anlık HEX/RGB hapı, tıkla-kopyala.</p>
+  <p><span class="pill">Tepsi</span>Üst çubukta mavi simge, tam menü: alıntı türleri, gecikme, profiller, Ayarlar, Çıkış; kayıt sırasında Beklet / Durdur / Sonlandır.</p>
+  <p><span class="pill">Ayarlar</span>Sekmeler: Genel · Görünüm · Alıntı · Video · Kısayollar. Profiller (Varsayılan + kullanıcı profilleri). Ana pencere yakalamada tepsiye gizlenir.</p>
+  <p><span class="pill">OCR</span>EasyOCR köprüsü (isteğe bağlı Python venv): metni kopyala, tablo (TSV), e-posta/telefon gizleme.</p>
+</div>
+</div>
+
+<h2 id="kurulum"><span class="n">02</span>Kurulum</h2>
+<div class="two">
+<div class="card">
+<h3 style="margin-top:0">.deb ile (Ubuntu/Debian)</h3>
+<pre>sudo apt install ./ekran-alintisi_1.0.0_amd64.deb
+ekran-alintisi-rs home                 # veya menüden "Ekran Alıntısı"
+ekran-alintisi-rs hotkeys install      # Super+Shift+S vb.</pre>
+<p style="font-size:13px;color:var(--tx2)">Kaldırma: <code>sudo apt remove ekran-alintisi</code></p>
+</div>
+<div class="card">
+<h3 style="margin-top:0">Kaynaktan</h3>
+<pre>git clone https://github.com/huseyin-karaoglu/ekran-alintisi-rs
+cd ekran-alintisi-rs
+./install.sh          # cargo build --release → ~/.local/bin/ekran-alintisi-rs</pre>
+<p style="font-size:13px;color:var(--tx2)">Rust araç zinciri gerekir (<a href="https://rustup.rs">rustup.rs</a>) · <code>cargo build --release && cargo test</code></p>
+</div>
+</div>
+
+<h2 id="gereksinimler"><span class="n">03</span>Gereksinimler</h2>
+<table>
+  <tr><th>Bileşen</th><th>Gereksinim</th></tr>
+  <tr><td>OS (bu ikili)</td><td><b>Ubuntu 26.04+</b> (glibc ≥ 2.43). Ubuntu 22.04 tabanında derlenirse 22.04 / Debian 12+ / Fedora 36+ / Mint 21+</td></tr>
+  <tr><td>Masaüstü</td><td>GNOME 45+ (Wayland + XWayland), xdg-desktop-portal-gnome, PipeWire, D-Bus</td></tr>
+  <tr><td>Paketler</td><td><code>libc6, libgl1, libegl1, libxkbcommon-x11-0, libx11-6, libxcursor1, libxrandr2, libxi6, ffmpeg, pipewire-bin</code></td></tr>
+  <tr><td>GPU</td><td>OpenGL 2.0+ (yazılımsal GL de olur)</td></tr>
+  <tr><td>Tepsi</td><td><code>ubuntu-appindicators@ubuntu.com</code> uzantısı (etkin)</td></tr>
+  <tr><td>Pencere listesi</td><td><code>ea-windowlist@ekranalintisi.dev</code> GNOME uzantısı — "Uygulamadan alıntı" alt menüsü için (isteğe bağlı)</td></tr>
+  <tr><td>OCR (isteğe bağlı)</td><td>Python 3 + venv + EasyOCR/torch (≈ 1,6 GB) — yoksa gerisi tam çalışır</td></tr>
+  <tr><td>Bellek / disk</td><td>≈ 183 MB RSS (boşta) · 34 MB kurulum</td></tr>
+</table>
+
+<h2 id="ekranlar"><span class="n">04</span>Ekranlar</h2>
+<img class="shot" src="img/ana-pencere.png" alt="Ekran Alıntısı ana penceresi (Rust sürümü)">
+<p style="font-size:12.5px;color:var(--tx2)">Ana pencere — + Yeni, mod (Dikdörtgen), Gecikme, Profil, Mükemmel ekran görüntüsü, Renk seçici; Son ekran alıntıları; durum çubuğu ve Ayarlar.</p>
+
+<h2 id="boyut"><span class="n">05</span>Boyutlar</h2>
+<table>
+  <tr><th>Kalem</th><th>Boyut</th></tr>
+  <tr><td>Kaynak ağacı (target hariç)</td><td>844 KB · 21 modül · 9.399 satır</td></tr>
+  <tr><td>Release ikilisi (strip'li)</td><td>33 MB</td></tr>
+  <tr><td>.deb indirme / kurulu</td><td><b>8,5 MB</b> / <b>≈ 34 MB</b></td></tr>
+  <tr><td>AppImage (tek dosya, tahmin)</td><td>≈ 10 MB</td></tr>
+  <tr><td>Flatpak (uygulama katmanı, tahmin)</td><td>≈ 10 MB + paylaşılan GNOME runtime (ilk ≈ 1,6 GB)</td></tr>
+  <tr><td>Boşta bellek (RSS)</td><td>183 MB</td></tr>
+</table>
+
+<h2 id="karsilastirma"><span class="n">06</span>Python (ilk sürüm) ↔ Rust (yeni)</h2>
+<table>
+  <tr><th>Konu</th><th>Python — ilk sürüm</th><th>Rust — bu sürüm</th></tr>
+  <tr><td>Arayüz</td><td>PyQt6 / Qt6</td><td>eframe / egui 0.38 (glow)</td></tr>
+  <tr><td>Kurulum</td><td>Python 3.12 + .venv (pip) ≈ 1,8 GB</td><td><b>tek .deb 8,5 MB</b> — Python gerekmez</td></tr>
+  <tr><td>Kod</td><td>37 dosya · 13.281 satır · 2,7 MB</td><td>21 modül · 9.399 satır · 844 KB</td></tr>
+  <tr><td>Test</td><td>selftest 38/38</td><td>cargo test 20/20</td></tr>
+  <tr><td>Boşta RSS</td><td>125 MB</td><td>183 MB</td></tr>
+  <tr><td>OCR</td><td>varsayılan (torch 827 MB)</td><td>isteğe bağlı köprü</td></tr>
+  <tr><td>Video düzenleyici</td><td>var (oynatıcı + düzenleyici)</td><td>sonuç penceresi: Oynat / Klasör / GIF</td></tr>
+</table>
+<p>Ayrıntılı karşılaştırma: <a href="raporlar/karsilastirma-raporu.html">Karşılaştırma raporu</a> · <a href="raporlar/dagitim-raporu.html">Dağıtım raporu</a> · Python sürümü: <a href="https://github.com/huseyin-karaoglu/ekran-alintisi">ekran-alintisi</a></p>
+
+</main>
+<footer><div class="wrap">Ekran Alıntısı — MIT lisansı · Türkçe arayüz · GNOME Wayland · 2026</div></footer>
+</body>
+</html>

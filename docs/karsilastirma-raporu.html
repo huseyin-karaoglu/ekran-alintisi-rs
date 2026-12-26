@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Ekran Alıntısı — İki Sürümün Dağıtım ve Kurulum Karşılaştırması</title>
+<style>
+  :root { --bg:#16181d; --card:#1e2129; --bd:#2e3340; --tx:#e8eaf0; --tx2:#a8aebb; --ac:#60cdff; --ok:#3ddc97; --wn:#ffb900; --py:#ffd43b; --rs:#ee6c4d; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:28px 34px 60px; background:var(--bg); color:var(--tx); font:14px/1.5 "Inter","Ubuntu","Cantarell",sans-serif; }
+  h1 { font-size:24px; margin:0 0 4px; }
+  h2 { font-size:17px; margin:34px 0 10px; color:var(--ac); border-bottom:1px solid var(--bd); padding-bottom:6px; }
+  h3 { font-size:14px; margin:20px 0 8px; }
+  .sub { color:var(--tx2); margin:0 0 18px; }
+  table { border-collapse:collapse; width:100%; margin:8px 0 16px; background:var(--card); border-radius:8px; overflow:hidden; }
+  th { text-align:left; background:#262a35; color:var(--tx2); font-weight:600; font-size:12.5px; padding:8px 10px; }
+  th.py { color:var(--py); } th.rs { color:var(--rs); }
+  td { padding:7px 10px; border-top:1px solid var(--bd); vertical-align:top; font-size:13px; }
+  td.k { color:var(--tx2); width:190px; font-weight:600; font-size:12.5px; }
+  td.n { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .m { color:var(--ok); font-weight:600; } .t { color:var(--wn); font-weight:600; }
+  code { background:#11131a; padding:1px 6px; border-radius:5px; font:12.5px "JetBrains Mono","DejaVu Sans Mono",monospace; color:#cfe6ff; }
+  pre { background:#11131a; border:1px solid var(--bd); border-radius:8px; padding:10px 12px; overflow-x:auto; font:12.5px/1.55 "JetBrains Mono","DejaVu Sans Mono",monospace; color:#d7dbe6; margin:6px 0; }
+  .callout { background:#1b2a33; border-left:3px solid var(--ac); border-radius:6px; padding:10px 14px; margin:12px 0; }
+  .warn { background:#2e2a1a; border-left:3px solid var(--wn); }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .card { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:12px 14px; }
+  .card h3 { margin-top:0; }
+  .card.py { border-top:3px solid var(--py); } .card.rs { border-top:3px solid var(--rs); }
+  .bar { display:flex; align-items:center; gap:10px; margin:6px 0; font-size:12.5px; }
+  .bar .lbl { width:230px; color:var(--tx2); }
+  .bar .trk { flex:1; background:#11131a; border-radius:6px; height:20px; overflow:hidden; border:1px solid var(--bd); }
+  .bar .fill { height:100%; border-radius:6px 0 0 6px; }
+  .bar .val { width:110px; text-align:right; font-variant-numeric:tabular-nums; }
+  svg text { font-family:"Inter","Ubuntu","Cantarell",sans-serif; }
+  a { color:var(--ac); }
+  .src li { font-size:12.5px; color:var(--tx2); margin-bottom:4px; }
+</style>
+</head>
+<body>
+
+<h1>Ekran Alıntısı — İlk Sürüm (Python) ↔ Yeni Sürüm (Rust): Dağıtım Karşılaştırması</h1>
+<p class="sub">Girdi dosyası: <code>docs/dagitim-raporu.html</code> (Rust sürümünün ayrıntılı raporu) · <span class="m">ölçüm</span> / <span class="t">tahmin</span> ayrılmıştır · 25 Aralık 2026</p>
+
+<h2>0. Yönetici özeti (boyut karşılaştırması)</h2>
+<div class="card">
+  <div class="bar"><div class="lbl">Python · kaynak kodu</div><div class="trk"><div class="fill" style="width:0.2%;background:var(--py)"></div></div><div class="val">2.7 MB <span class="m">✓</span></div></div>
+  <div class="bar"><div class="lbl">Rust · kaynak kodu</div><div class="trk"><div class="fill" style="width:0.06%;background:var(--rs)"></div></div><div class="val">0.84 MB <span class="m">✓</span></div></div>
+  <div class="bar"><div class="lbl">Python · kurulum (.venv + yorumlayıcı)</div><div class="trk"><div class="fill" style="width:100%;background:var(--py)"></div></div><div class="val">1.83 GB <span class="m">✓</span></div></div>
+  <div class="bar"><div class="lbl">Rust · .deb indirme</div><div class="trk"><div class="fill" style="width:0.5%;background:var(--rs)"></div></div><div class="val">8.5 MB <span class="m">✓</span></div></div>
+  <div class="bar"><div class="lbl">Rust · .deb kurulu (ikili 33 MB)</div><div class="trk"><div class="fill" style="width:1.9%;background:var(--rs)"></div></div><div class="val">34 MB <span class="m">✓</span></div></div>
+  <div class="bar"><div class="lbl">Rust · AppImage (tek dosya, tahmin)</div><div class="trk"><div class="fill" style="width:0.55%;background:var(--rs)"></div></div><div class="val">≈10 MB <span class="t">~</span></div></div>
+  <div class="bar"><div class="lbl">Rust · Flatpak (app katmanı, tahmin)</div><div class="trk"><div class="fill" style="width:0.55%;background:var(--rs)"></div></div><div class="val">≈10 MB <span class="t">~</span></div></div>
+</div>
+<div class="callout">
+  <b>Özet:</b> Aynı ürün için kullanıcıya giden maliyet ilk sürümde <b>≈1.8 GB indirme + pip/venv kurulumu</b>, yeni sürümde <b>8.5 MB indirme / 34 MB disk</b> (AppImage ≈ 10 MB tek dosya). Fark ~<b>200×</b>; kaynağı tek şey: Python tarafında <code>torch</code> + <code>EasyOCR</code> + <code>PyQt6</code> (OCR varsayılan bağımlılık), Rust tarafında bunların hiçbirinin varsayılan olarak gelmemesi.
+</div>
+
+<h2>1. Künye</h2>
+<table>
+  <tr><th>Özellik</th><th class="py">İlk sürüm — Python</th><th class="rs">Yeni sürüm — Rust</th></tr>
+  <tr><td class="k">Dil / teknoloji</td><td>Python 3.12.15 (uv CPython) + PyQt6 / Qt6 (wayland;xcb)</td><td>Rust release + eframe/egui 0.38 (glow/OpenGL)</td></tr>
+  <tr><td class="k">Kod</td><td>37 dosya, 13.281 satır (app+tests+helpers+tools), 2.7 MB</td><td>21 modül, 9.399 satır, 844 KB (target hariç)</td></tr>
+  <tr><td class="k">Test</td><td>selftest 38 test (offscreen)</td><td><code>cargo test</code> 20 test</td></tr>
+  <tr><td class="k">Lisans</td><td>LICENSE (MIT) var</td><td>henüz yok (eklenecek)</td></tr>
+  <tr><td class="k">Ayarlar / önbellek</td><td colspan="2"><b>Ortak:</b> <code>~/.config/ekran-alintisi/config.json</code> · <code>~/.cache/ekran-alintisi/</code> · <code>~/Pictures/Screenshots</code> · <code>~/Videos/Ekran Kayıtları</code> · EasyOCR modelleri <code>~/.EasyOCR</code> (95 MB)</td></tr>
+  <tr><td class="k">Özellik farkı</td><td>Video oynatıcı + video düzenleyici pencere, ayrı kısayol ayar penceresi, Qt deneyimi</td><td>Aynı ana özellikler; video sonuç penceresi (harici oynatıcı, klasör, GIF); kısayollar Ayarlar içinde; video düzenleyici yok; OCR Python EasyOCR'ı çağırır</td></tr>
+</table>
+
+<h2>2. Boyutlar (yan yana, ölçümlerle)</h2>
+<table>
+  <tr><th>Kalem</th><th class="py">Python (ilk)</th><th class="rs">Rust (yeni)</th></tr>
+  <tr><td class="k">Kaynak ağacı</td><td>2.7 MB <span class="m">✓</span></td><td>844 KB <span class="m">✓</span></td></tr>
+  <tr><td class="k">Çalışma zamanı katmanı</td><td>.venv <b>1.6 GB</b> (74 dağıtım: torch 827 MB, PyQt6 274 MB, opencv 173 MB, scipy 83 MB, sympy 43 MB, …) <span class="m">✓</span></td><td>Yok — tek ikili 33 MB (strip'li) <span class="m">✓</span></td></tr>
+  <tr><td class="k">Yorumlayıcı / araç zinciri</td><td>uv CPython 3.12 ayrı 227 MB; venv <code>.venv/bin/python</code> → mutlak symlink (taşınamaz, yeniden kurulum/venv gerekir) <span class="m">✓</span></td><td>Gerekmez (statik link; yalnız libc/libm/libgcc) <span class="m">✓</span></td></tr>
+  <tr><td class="k">Kullanıcıya indirme</td><td><code>install.sh</code> → <code>pip install -r requirements.txt</code>: ağdan ≈1.5–1.7 GB <span class="t">~</span> (torch + Qt + opencv …)</td><td><b>.deb 8.5 MB</b> <span class="m">✓</span> · AppImage ≈10 MB <span class="t">~</span></td></tr>
+  <tr><td class="k">Kurulu disk</td><td><b>≈1.83 GB</b> (.venv + uv cpython) <span class="m">✓</span></td><td><b>34 MB</b> (.deb) <span class="m">✓</span> · AppImage 34 MB (tek dosya) <span class="t">~</span></td></tr>
+  <tr><td class="k">Kurulum dosyası</td><td>Bugün: kaynak tarball + install.sh (venv kurar). Paketlenmiş .deb/AppImage yok.</td><td><code>ekran-alintisi_1.0.0_amd64.deb</code> (üretildi: <code>dist/</code>) — dpkg-deb; AppImage/Flatpak manifesti yazılacak</td></tr>
+  <tr><td class="k">İlk kullanımda ek indirme</td><td>EasyOCR modelleri 95 MB (ilk OCR'da, <code>~/.EasyOCR</code>)</td><td>OCR kullanılırsa aynı 95 MB + Python venv ≈1.6 GB (isteğe bağlı)</td></tr>
+  <tr><td class="k">Boşta bellek (RSS)</td><td>125 MB <span class="m">✓</span></td><td>183 MB <span class="m">✓</span></td></tr>
+  <tr><td class="k">Geçici/bellek sızıntısı</td><td>—</td><td><code>~/.cache/ekran-alintisi/kayit</code> 4.9 GB'a çıkmıştı (orphan <code>pw-record</code>) → temizlendi; kalıcı düzeltme yapılacaklar listesinde</td></tr>
+</table>
+
+<h2>3. Sistem gereksinimleri (yan yana)</h2>
+<table>
+  <tr><th>Gereksinim</th><th class="py">Python (ilk)</th><th class="rs">Rust (yeni)</th></tr>
+  <tr><td class="k">Mimari</td><td>x86_64</td><td>x86_64</td></tr>
+  <tr><td class="k">İşletim sistemi</td><td>Ubuntu 24.04+ (Python 3.12 önerilir; uv 3.12.15'li venv'de sabit). PyQt6/torch tekerlekleri eski glibc'lerle de uyumlu → 22.04'te uv ile 3.12 kurarak çalışabilir <span class="t">~</span></td><td><b>Şu ikili Ubuntu 26.04+</b> (glibc ≥ 2.43) <span class="m">✓</span>; Ubuntu 22.04 tabanında yeniden derlenirse 22.04 / Debian 12+ / Fedora 36+ / Mint 21+</td></tr>
+  <tr><td class="k">Masaüstü ortamı</td><td colspan="2">GNOME 45+ (Wayland + XWayland), <code>org.gnome.Shell.Screencast</code>, portal, PipeWire, D-Bus — <b>aynı</b></td></tr>
+  <tr><td class="k">Sistem servisleri</td><td colspan="2">xdg-desktop-portal + xdg-desktop-portal-gnome, mutter XWayland, <code>pw-record</code>, <code>ffmpeg</code> — <b>aynı</b></td></tr>
+  <tr><td class="k">Sistem paketleri</td><td>python3-venv/uv, libxcb-cursor0, ffmpeg, portal, pipewire + pip ağı (PEP 668 için ayrı venv şart)</td><td>libc6, libgl1, libegl1, libxkbcommon-x11-0, libx11-6, libxcursor1, libxrandr2, libxi6, ffmpeg, pipewire-bin</td></tr>
+  <tr><td class="k">Tepsi</td><td>Qt <code>QSystemTrayIcon</code> (açılışta XWayland/SNI)</td><td>Kendi SNI + dbusmenu (zbus); <code>ubuntu-appindicators</code> uzantısı gerekli</td></tr>
+  <tr><td class="k">Pencere listesi (isteğe bağlı)</td><td colspan="2"><code>ea-windowlist@ekranalintisi.dev</code> GNOME uzantısı (yeniden oturum sonrası etkin) — <b>aynı</b></td></tr>
+  <tr><td class="k">OCR</td><td><b>Varsayılan</b>: easyocr+torch her kullanıcıya kurulur (1.6 GB)</td><td><b>İsteğe bağlı</b>: Python venv yoksa OCR düğmeleri uyarı verir, gerisi çalışır</td></tr>
+  <tr><td class="k">GPU</td><td colspan="2">OpenGL 2.0+ (Qt OpenGL/egl; Rust glow) — yazılımsal GL de olur</td></tr>
+</table>
+
+<h2>4. Dağıtım seçenekleri (her sürüm aynı hattı farklı ağırlıkta kullanır)</h2>
+<table>
+  <tr><th>Kanal</th><th class="py">Python (ilk) ne olurdu / ne olur</th><th class="rs">Rust (yeni)</th></tr>
+  <tr><td class="k">GitHub Releases + kaynak + install.sh</td><td>Kaynak 2.7 MB indirilir; kullanıcının makinesinde venv+torch indirilir (ağ gerek, ~1.7 GB) → <b>bugünkü yöntem</b></td><td>Kaynak 844 KB + <b>.deb 8.5 MB</b> / AppImage ≈10 MB hazır dosya; ağ/kurulum gerekmez</td></tr>
+  <tr><td class="k">.deb (dpkg-deb / nfpm)</td><td>Anlamlı olması için venv paketlenmeli → ≈1.5–1.8 GB deb <span class="t">~</span>; ya da Depends'e PyQt6 yazılıp torch/easyocr pip'e kalır (kırılgan)</td><td><b>8.5 MB indirme / 34 MB kurulu</b> <span class="m">✓</span> (üretildi)</td></tr>
+  <tr><td class="k">AppImage (tek dosya)</td><td>PyInstaller/linuxdeploy ≈0.7–1.5 GB <span class="t">~</span> (torch farkı), soğuk açılış yavaş</td><td>≈10 MB <span class="t">~</span></td></tr>
+  <tr><td class="k">Flatpak (Flathub)</td><td>App içine pip torch+PyQt6 → app katmanı ≈1.5–1.8 GB <span class="t">~</span> + paylaşılan GNOME runtime</td><td>app ≈10 MB <span class="t">~</span> + paylaşılan <code>org.gnome.Platform</code> ≈1.1 GB + GL ≈470 MB (ilk uygulama ≈1.6 GB, sonrakiler paylaşır)</td></tr>
+  <tr><td class="k">Snap</td><td>Önerilmez (SquashFS + 1.6 GB içerik; snapd + AppArmor)</td><td>Önerilmez (snapd bağımlılığı, yavaş ilk açılış)</td></tr>
+  <tr><td class="k">PPA / apt deposu</td><td>Mümkün ama paketleme yine 1.6 GB sorunu</td><td>Opsiyonel; .deb imzası + apt upgrade</td></tr>
+</table>
+
+<h2>5. Kurulum ve kullanım komutları (kullanıcı gunlük)</h2>
+<div class="two">
+<div class="card py">
+<h3>Python (ilk sürüm)</h3>
+<pre># kurulum (kaynak + venv + pip)
+./install.sh            # .venv + PyQt6/torch/easyocr ~1.7 GB indirir
+./bin/ekran-alintisi home
+# .desktop: Exec=/home/kullanici/ekran-alintisi/bin/ekran-alintisi %u
+# ikon: assets/ekran-alintisi.png (mutlak yol)</pre>
+<p>Kaldırma: dizini sil (venv içeride). Tepsi: Qt QSystemTrayIcon.</p>
+</div>
+<div class="card rs">
+<h3>Rust (yeni sürüm)</h3>
+<pre>sudo apt install ./ekran-alintisi_1.0.0_amd64.deb
+ekran-alintisi-rs home                 # veya menüden "Ekran Alıntısı"
+ekran-alintisi-rs hotkeys install      # Super+Shift+S vb.
+sudo apt remove ekran-alintisi</pre>
+<p>AppImage: <code>chmod +x *.AppImage &amp;&amp; ./…AppImage home</code></p>
+</div>
+</div>
+
+<h2>6. Güçlü / zayıf yönler</h2>
+<table>
+  <tr><th>Konu</th><th class="py">Python (ilk)</th><th class="rs">Rust (yeni)</th></tr>
+  <tr><td class="k">Kurulum kolaylığı</td><td>Zor: Python/pip/uv, internet, 1.7 GB indirme, venv mutlak yol, sürüm kırılganlığı (torch/Python)</td><td><b>Kolay:</b> tek <code>apt install</code> veya tek AppImage; internet gerekmez</td></tr>
+  <tr><td class="k">Disk / indirme</td><td>≈1.83 GB</td><td><b>34 MB</b> (.deb) / ≈10 MB (AppImage)</td></tr>
+  <tr><td class="k">Bellek (boşta)</td><td><b>125 MB</b></td><td>183 MB</td></tr>
+  <tr><td class="k">Kod tabanı</td><td>13.3k satır (app 10.5k) + 38 selftest</td><td>9.4k satır + 20 test</td></tr>
+  <tr><td class="k">Özellik kapsamı</td><td><b>Tam</b>: video oynatıcı + video düzenleyici, ayrı kısayol penceresi</td><td>Aynı ana akışlar; video düzenleyici yok; OCR Python'a bağlı</td></tr>
+  <tr><td class="k">Güncelleme</td><td>git pull + pip değişirse tekrar pip; elle</td><td>.deb/apt veya AppImage yenileme; Flatpak ileride <code>flatpak update</code></td></tr>
+  <tr><td class="k">Sistem uyumluluğu</td><td>Python 3.12 yeterli (glibc eski sürümlerle uyumlu tekerlekler)</td><td><b>Zayıflık:</b> bu ikili glibc 2.43 (yalnız Ubuntu 26.04+); 22.04 tabanında derlenmeli</td></tr>
+  <tr><td class="k">Kırılganlık / bakım</td><td>Yüksek: 74 paketli venv, torch/cuda uyumu, PEP 668, uv gereksinimi</td><td>Düşük: 1 statik ikili; iç bağımlılık yok (yalnız ffmpeg/portal gibi sistem araçları)</td></tr>
+</table>
+
+<h2>7. Ortak dağıtım süreci şeması (iki sürüm için)</h2>
+<svg viewBox="0 0 980 700" width="100%" style="max-width:980px;background:#1e2129;border:1px solid #2e3340;border-radius:10px">
+  <defs>
+    <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#60cdff"/></marker>
+    <style>
+      .bx { fill:#262a35; stroke:#3a4152; rx:8; }
+      .bxpy { fill:#2d2a1e; stroke:#b99a2a; rx:8; }
+      .bxrs { fill:#2d211c; stroke:#c25b3a; rx:8; }
+      .bt { fill:#60cdff; font-size:12px; font-weight:700; }
+      .bpy { fill:#ffd43b; font-size:12px; font-weight:700; }
+      .brs { fill:#ee6c4d; font-size:12px; font-weight:700; }
+      .bd { fill:#c9d0de; font-size:11px; }
+      .lbl { fill:#8f97a8; font-size:10.5px; }
+      .ln { stroke:#60cdff; stroke-width:1.6; fill:none; marker-end:url(#ar2); }
+      .ln2 { stroke:#8f97a8; stroke-width:1.2; fill:none; stroke-dasharray:5 4; marker-end:url(#ar2); }
+    </style>
+  </defs>
+
+  <!-- sources -->
+  <rect class="bxpy" x="20" y="18" width="300" height="78"/>
+  <text class="bpy" x="34" y="40">Kaynak 1 · Python (ilk sürüm)</text>
+  <text class="bd" x="34" y="57">app/ 13.3k satır · requirements.txt</text>
+  <text class="bd" x="34" y="72">install.sh (venv + pip) · 2.7 MB</text>
+  <text class="lbl" x="34" y="87">kullanıcıya: ≈1.7 GB indirme + pip</text>
+
+  <rect class="bxrs" x="340" y="18" width="300" height="78"/>
+  <text class="brs" x="354" y="40">Kaynak 2 · Rust (yeni sürüm)</text>
+  <text class="bd" x="354" y="57">src/ 21 modül · 9.4k satır · Cargo.lock</text>
+  <text class="bd" x="354" y="72">install.sh · cargo build --release · 844 KB</text>
+  <text class="lbl" x="354" y="87">kullanıcıya: .deb 8.5 MB / AppImage ≈10 MB</text>
+
+  <rect class="bx" x="660" y="18" width="300" height="78"/>
+  <text class="bt" x="674" y="40">Ortak kaynaklar (iki sürüm)</text>
+  <text class="bd" x="674" y="57">extension/ea-windowlist · icons · config.json</text>
+  <text class="bd" x="674" y="72">~/.EasyOCR modelleri (95 MB, ilk OCR'da)</text>
+  <text class="lbl" x="674" y="87">ortak ayar dosyası → iki uygulama da aynı ayarları okur</text>
+
+  <path class="ln" d="M170,96 L170,128"/><path class="ln" d="M490,96 L490,128"/><path class="ln" d="M810,96 L810,128"/>
+
+  <!-- python packaging -->
+  <rect class="bxpy" x="20" y="130" width="300" height="104"/>
+  <text class="bpy" x="34" y="152">Python paketleme (bugün/olması gereken)</text>
+  <text class="bd" x="34" y="169">seçenek A: tar.gz + install.sh (venv) → 1.7 GB indirme</text>
+  <text class="bd" x="34" y="184">seçenek B: PyInstaller tek dosya ≈0.7–1.5 GB</text>
+  <text class="bd" x="34" y="199">seçenek C: .deb (venv gömülü ≈1.6 GB) veya apt PyQt6 + pip</text>
+  <text class="bd" x="34" y="214">seçenek D: Flatpak (python + pip torch) ≈1.6 GB+</text>
+  <text class="lbl" x="34" y="229">engel: OCR/torch varsayılan bağımlılık</text>
+
+  <!-- rust packaging -->
+  <rect class="bxrs" x="340" y="130" width="300" height="104"/>
+  <text class="brs" x="354" y="152">Rust paketleme hattı</text>
+  <text class="bd" x="354" y="169">cargo test (20) → strip (33 MB) → dpkg-deb</text>
+  <text class="bd" x="354" y="184">.deb: 8.5 MB indirme / 34 MB kurulu ✓ üretildi</text>
+  <text class="bd" x="354" y="199">AppImage ≈10 MB (linuxdeploy) · Flatpak app ≈10 MB</text>
+  <text class="bd" x="354" y="214">glibc uyumu: Ubuntu 22.04 tabanında derle</text>
+  <text class="lbl" x="354" y="229">OCR isteğe bağlı → ayrı paket/e­klenti</text>
+
+  <!-- shared metadata -->
+  <rect class="bx" x="660" y="130" width="300" height="104"/>
+  <text class="bt" x="674" y="152">Ortak metadata (ikisi için de)</text>
+  <text class="bd" x="674" y="169">ekran-alintisi.desktop · hicolor ikon 16–512</text>
+  <text class="bd" x="674" y="184">metainfo.xml (AppStream) · LICENSE · screenshots</text>
+  <text class="bd" x="674" y="199">desktop-file-validate · appstreamcli validate</text>
+  <text class="bd" x="674" y="214">CHANGELOG + semver (v1.0.0)</text>
+  <text class="lbl" x="674" y="229">Flathub & yerel paket için zorunlu</text>
+
+  <path class="ln" d="M170,234 L170,268"/><path class="ln" d="M490,234 L490,268"/><path class="ln2" d="M810,234 L810,268"/>
+
+  <!-- CI -->
+  <rect class="bx" x="120" y="270" width="740" height="58"/>
+  <text class="bt" x="134" y="292">GitHub Actions · tetik: tag v*  (her iki sürüm için ayrı workflow veya aynı release.yml)</text>
+  <text class="bd" x="134" y="309">cargo test / selftest → build → strip → paketle (.deb · AppImage · Flatpak manifest) → SHA256SUMS + GPG imza</text>
+  <text class="bd" x="134" y="323">her iki sürüm aynı hattı kullanır → kullanıcı yalnız kendi sürümünün artefaktını indirir</text>
+
+  <path class="ln" d="M490,328 L490,356"/>
+  <rect class="bx" x="120" y="358" width="740" height="62"/>
+  <text class="bt" x="134" y="380">GitHub Releases — sürüm 1.0.0 (iki set)</text>
+  <text class="bd" x="134" y="397">Python: ekran-alintisi-1.0.0.tar.gz (2.7 MB) + kurulum talimatı (venv+pip, ≈1.7 GB ağ) — OCR gömülü</text>
+  <text class="bd" x="134" y="412">Rust: ekran-alintisi_1.0.0_amd64.deb (8.5 MB) · Ekran_Alintisi-1.0.0-x86_64.AppImage (≈10 MB) · kaynak (844 KB) — OCR isteğe bağlı</text>
+
+  <path class="ln" d="M280,420 L280,452"/><path class="ln" d="M500,420 L500,452"/><path class="ln" d="M720,420 L720,452"/>
+
+  <!-- channels -->
+  <rect class="bx" x="120" y="454" width="230" height="82"/>
+  <text class="bt" x="134" y="476">Web / Releases</text>
+  <text class="bd" x="134" y="493">apt install ./x.deb (Rust)</text>
+  <text class="bd" x="134" y="508">veya AppImage chmod +x</text>
+  <text class="bd" x="134" y="523">veya tar.gz + install.sh (Py)</text>
+  <text class="lbl" x="134" y="536">en geniş erişim</text>
+
+  <rect class="bx" x="365" y="454" width="230" height="82"/>
+  <text class="bt" x="379" y="476">Flathub / yazılım merkezi</text>
+  <text class="bd" x="379" y="493">flatpak install flathub …</text>
+  <text class="bd" x="379" y="508">uygulama aramayla kurulur</text>
+  <text class="bd" x="379" y="523">flatpak update (otomatik)</text>
+  <text class="lbl" x="379" y="536">Rust için ≈10 MB app + paylaşılan runtime</text>
+
+  <rect class="bx" x="610" y="454" width="250" height="82"/>
+  <text class="bt" x="624" y="476">PPA / apt deposu (ops.)</text>
+  <text class="bd" x="624" y="493">imzalı .deb deposu</text>
+  <text class="bd" x="624" y="508">apt update && apt upgrade</text>
+  <text class="bd" x="624" y="523">kendi güncelleme hattın</text>
+  <text class="lbl" x="624" y="536">Rust sürümü için makul</text>
+
+  <path class="ln" d="M490,536 L490,566"/>
+  <rect class="bx" x="120" y="568" width="740" height="48"/>
+  <text class="bt" x="134" y="590">Kullanıcı — iki sürüm aynı ayarları/klasörleri paylaşır: + Yeni · Süper+Shift+S · tepsi · ~/Pictures/Screenshots · ~/Videos/Ekran Kayıtları</text>
+  <text class="bd" x="134" y="606">Aynı anda ikisi kuruluysa ayar dosyasını paylaşırlar (config.json); tavsiye: tek sürüm kur</text>
+
+  <path class="ln2" d="M120,592 L40,592 L40,58 L18,58"/>
+  <text class="lbl" x="48" y="640">issue/PR → yeni sürüm → döngü (telemetri yok)</text>
+</svg>
+
+<h2>8. Sonuç ve öneri</h2>
+<div class="callout">
+  <b>Dağıtım için doğru sürüm: Rust.</b> Genel kullanıcıya <code>.deb</code> (8.5 MB) ve <code>AppImage</code> (≈10 MB) ile ulaşmak; ilk sürümün Python'u ise
+  <b>"geliştirici/referans sürümü + isteğe bağlı OCR motoru"</b> olarak kaynaktan (tar.gz) paylaşılmalı — 1.8 GB'lık kurulum yalnız OCR isteyen kullanıcıya mantıklı.
+</div>
+<table>
+  <tr><th>Yapılacak</th><th>Neden</th></tr>
+  <tr><td>Rust ikilisini <b>Ubuntu 22.04 (glibc 2.35)</b> tabanında derle (CI runner <code>ubuntu-22.04</code>)</td><td>Bugünkü ikili glibc 2.43 istiyor → yalnız Ubuntu 26.04; eski tabanda derleyince Ubuntu 22.04+, Debian 12+, Fedora 36+ çalışır (Python sürümünün eriştiği kitleye yetişir)</td></tr>
+  <tr><td>OCR'ı <b>ayrı isteğe bağlı paket</b> yap (Rust: <code>ekran-alintisi-ocr</code> veya ilk kullanımda indirilen venv)</td><td>160 MB'lık uygulamaya 1.6 GB eklememek; Python sürümünü bu eklentinin motoru olarak kullanmak yeterli</td></tr>
+  <tr><td>Python sürümünü yayınlamak gerekirse: <code>install.sh</code>'a "önce OCR'sız hafif kurulum" seçeneği ekle (easyocr/torch'u opsiyonel yap)</td><td>1.8 GB → ~0.4 GB'a iner (PyQt6 + numpy + Pillow); selftest'in OCR dışı 30+ testi yine geçer</td></tr>
+  <tr><td>Ortak: <code>packaging/</code> (desktop, metainfo, ikon, LICENSE), GitHub Actions <code>release.yml</code>, SHA256SUMS, sürüm notları</td><td>Flathub/metadata ve tekrarlanabilir sürüm için (şemadaki adımlar)</td></tr>
+  <tr><td><code>pw-record</code> sızıntısı ve eski <code>kayit/*</code> temizliği (Rust)</td><td>4.9 GB'ı bulan önbellek şişmesi tekrarlamasın</td></tr>
+</table>
+
+<h3>Kaynaklar</h3>
+<ul class="src">
+  <li>Flathub — Requirements / Submission: docs.flathub.org/docs/for-app-authors/requirements · .../submission</li>
+  <li>GNOME Project Handbook — Making a Release: handbook.gnome.org/maintainers/making-a-release.html</li>
+  <li>AppImage docs — Concepts: docs.appimage.org/introduction/concepts.html</li>
+  <li>LinuxDistroFinder — Snap vs Flatpak vs AppImage: linuxdistrofinder.com/guides/snap-vs-flatpak-vs-appimage</li>
+  <li>Botmonster — Flatpak vs Snap vs AppImage (2025): botmonster.com/self-hosting/flatpak-vs-snap-vs-appimage-definitive-linux-packaging-comparison</li>
+  <li>GNOME OS Preview yükleme tablosu (GNOME Platform 1.1 GB + GL 470 MB): tuxai.dev/gnome-os-preview</li>
+  <li>Yerel ölçümler: <code>du</code>, <code>dpkg-deb --build</code>, <code>strip</code>, <code>xz -9</code>, <code>ps -o rss</code>, <code>wc -l</code> (25 Aralık 2026, Ubuntu 26.04)</li>
+</ul>
+
+</body>
+</html>

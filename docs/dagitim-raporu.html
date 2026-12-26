@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Ekran Alıntısı — Dağıtım, Kurulum ve Kullanım Raporu</title>
+<style>
+  :root { --bg:#16181d; --card:#1e2129; --bd:#2e3340; --tx:#e8eaf0; --tx2:#a8aebb; --ac:#60cdff; --ok:#3ddc97; --wn:#ffb900; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:28px 34px 60px; background:var(--bg); color:var(--tx); font:14px/1.5 "Inter","Ubuntu","Cantarell",sans-serif; }
+  h1 { font-size:24px; margin:0 0 4px; }
+  h2 { font-size:17px; margin:34px 0 10px; color:var(--ac); border-bottom:1px solid var(--bd); padding-bottom:6px; }
+  h3 { font-size:14px; margin:20px 0 8px; color:var(--tx); }
+  p, li { color:var(--tx); }
+  .sub { color:var(--tx2); margin:0 0 18px; }
+  table { border-collapse:collapse; width:100%; margin:8px 0 14px; background:var(--card); border-radius:8px; overflow:hidden; }
+  th { text-align:left; background:#262a35; color:var(--tx2); font-weight:600; font-size:12.5px; padding:8px 10px; }
+  td { padding:7px 10px; border-top:1px solid var(--bd); vertical-align:top; font-size:13px; }
+  td.n { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .m { color:var(--ok); font-weight:600; }     /* ölçüldü */
+  .t { color:var(--wn); font-weight:600; }     /* tahmin  */
+  code { background:#11131a; padding:1px 6px; border-radius:5px; font:12.5px "JetBrains Mono","DejaVu Sans Mono",monospace; color:#cfe6ff; }
+  pre { background:#11131a; border:1px solid var(--bd); border-radius:8px; padding:12px 14px; overflow-x:auto; font:12.5px/1.55 "JetBrains Mono","DejaVu Sans Mono",monospace; color:#d7dbe6; }
+  .callout { background:#1b2a33; border-left:3px solid var(--ac); border-radius:6px; padding:10px 14px; margin:12px 0; }
+  .warn { background:#2e2a1a; border-left:3px solid var(--wn); }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .card { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:12px 14px; }
+  .card h3 { margin-top:0; }
+  svg text { font-family:"Inter","Ubuntu","Cantarell",sans-serif; }
+  .src li { font-size:12.5px; color:var(--tx2); margin-bottom:4px; }
+  a { color:var(--ac); }
+</style>
+</head>
+<body>
+
+<h1>Ekran Alıntısı — Dağıtım, Kurulum, Kullanım ve Gereksinim Raporu</h1>
+<p class="sub">Rust sürümü (eframe/egui 0.38) · sürüm 1.0.0 · x86_64 · GNOME 45+ · <span class="m">ölçüm</span> / <span class="t">tahmin</span> ayrılmıştır · 25 Aralık 2026</p>
+
+<h2>1. Boyutlar (bir kurulumun kullanıcıya maliyeti)</h2>
+<table>
+  <tr><th>Kalem</th><th>Açıklama</th><th class="n">Boyut</th><th>Durum</th></tr>
+  <tr><td>Kaynak ağacı (target hariç)</td><td>21 Rust dosyası, 9.4k satır + Cargo.lock + README + install.sh</td><td class="n">844 KB</td><td class="m">ölçüm</td></tr>
+  <tr><td>Release ikilisi (strip'siz)</td><td><code>target/release/ekran-alintisi</code></td><td class="n">44 MB</td><td class="m">ölçüm</td></tr>
+  <tr><td>Release ikilisi (strip'li)</td><td>Bayrak/normal semboller çıkarılmış</td><td class="n">33 MB</td><td class="m">ölçüm</td></tr>
+  <tr><td><b>.deb indirme</b></td><td><code>ekran-alintisi_1.0.0_amd64.deb</code> (xz sıkıştırma; ikili xz'de 8.1 MB)</td><td class="n"><b>8.5 MB</b></td><td class="m">ölçüm (üretildi)</td></tr>
+  <tr><td><b>.deb kurulu boyut</b></td><td>/usr/bin ikili + .desktop + 128/256 px ikonlar</td><td class="n"><b>≈ 34 MB</b></td><td class="m">ölçüm</td></tr>
+  <tr><td>AppImage (önerilen "tek dosya")</td><td>33 MB ikili (squashfs/xz ≈ 8.1 MB) + ~1 MB runtime + .desktop/ikon</td><td class="n">≈ 10 MB</td><td class="t">tahmin</td></tr>
+  <tr><td>Flatpak — uygulamanın kendi katmanı</td><td>manifest ile derlenen uygulama, indirme ≈ 10–11 MB, kurulu ≈ 35 MB</td><td class="n">≈ 10 MB / 35 MB</td><td class="t">tahmin</td></tr>
+  <tr><td>Flatpak — paylaşılan runtime (ilk GNOME uygulamasıysa)</td><td><code>org.gnome.Platform</code> ≈ 1.1 GB + <code>GL.default</code> ≈ 470 MB → ilk uygulama toplam ≈ 1.6 GB; sonraki GNOME uygulamaları bu runtime'ı paylaşır</td><td class="n">≈ 1.6 GB (ilk)</td><td class="t">tahmin / araştırma (bkz. kaynaklar)</td></tr>
+  <tr><td>Çalışma bellesi (RSS, boşta ana pencere)</td><td>egui/glow + 2 pencere bağlamı</td><td class="n">183 MB</td><td class="m">ölçüm</td></tr>
+  <tr><td>Önbellek — normal</td><td><code>~/.cache/ekran-alintisi</code>: EasyOCR modelleri 95 MB + log/geçici</td><td class="n">≈ 105 MB</td><td class="m">ölçüm</td></tr>
+  <tr><td><b>Karşılaştırma: Python sürümü</b></td><td>Kaynak 2.7 MB; <code>.venv</code> (torch 827 MB · PyQt6 274 MB · opencv 173 MB · scipy 83 MB · sympy 43 MB)</td><td class="n">1.6 GB</td><td class="m">ölçüm</td></tr>
+  <tr><td>İsteğe bağlı OCR eklentisi (Rust için de)</td><td>Metin tanıma EasyOCR (torch) kullanır → ayrı Python venv</td><td class="n">≈ 1.6 GB</td><td class="m">ölçüm</td></tr>
+  <tr><td>Geliştirici tarafı (kullanıcıya gitmez)</td><td>target/debug 8.8 GB (silindi), target/release 1.4 GB, ~/.cargo 696 MB</td><td class="n">—</td><td class="m">ölçüm</td></tr>
+</table>
+<div class="callout">
+  <b>Sonuç:</b> Genel kullanıcı için uygulamanın kendisi <b>.deb ile 8.5 MB indirme / 34 MB disk</b>, AppImage ile <b>≈ 10 MB tek dosya</b>.
+  "Devasa" boyutlar Python'da <b>torch/EasyOCR</b>'dan, Rust'ta <b>derleme ara çıktılarından (target/, cargo)</b> geliyordu — ikisi de dağıtıma girmez.
+  Rust ikilisi 33 MB'a yalnızca arayüz motoru + PNG/JPEG kodekleri + SVG çizici + font rasterleştiriciyi gömüyor.
+</div>
+<div class="callout warn">
+  <b>Bulundu &amp; temizlendi:</b> <code>~/.cache/ekran-alintisi/kayit/</code> 4.9 GB'a çıkmıştı — 16:19'da başlamış bir kayıttan kalan <code>pw-record</code> süreci uygulama kapatıldıktan sonra da yaşayıp 4.2 GB'lık <code>system0.wav</code> yazmaya devam etmiş. Süreç öldürüldü, birikmiş geçici kayıtlar silindi (önbellek 5.0 GB → 105 MB). Kalıcı düzeltme: ses kaydedici çocuk sürecine <code>PR_SET_PDEATHSIG</code> verilmeli ve açılışta eski <code>kayit/*</code> dizinleri temizlenmeli (yapılacaklar listesinde).
+</div>
+
+<h2>2. Kurulum ve kullanım (genel kullanıcı)</h2>
+<div class="two">
+<div class="card">
+<h3>.deb ile kurulum (Ubuntu/Debian)</h3>
+<pre>sudo apt install ./ekran-alintisi_1.0.0_amd64.deb
+ekran-alintisi-rs hotkeys install     # Süper+Shift+S vb.
+ekran-alintisi-rs home                # veya uygulamalar menüsünden "Ekran Alıntısı"</pre>
+<p>Kaldırma: <code>sudo apt remove ekran-alintisi</code></p>
+</div>
+<div class="card">
+<h3>AppImage (kurulumsuz, tek dosya)</h3>
+<pre>chmod +x Ekran_Alintisi-1.0.0-x86_64.AppImage
+./Ekran_Alintisi-1.0.0-x86_64.AppImage home</pre>
+<p>Masaüstü kısayolu istersen AppImage'ın "masaüstüne entegre et" özelliği (appimaged) kullanılır.</p>
+</div>
+</div>
+<h3>İlk kullanım akışı</h3>
+<ol>
+  <li><b>+ Yeni</b> → alıntı türü: Dikdörtgen · Serbest biçimli · Pencere · Tam ekran · Uygulamadan alıntı · <b>Ekran kaydı</b> · Renk seçici · Gecikme.</li>
+  <li>Seçimden sonra düzenleyici açılır (kalem, vurgulayıcı, dikdörtgen, elips, ok, redaksiyon, metin, kırp; Kaydet/Kopyala/Farklı kaydet/Görsel ara/OCR). Kaydedilenler <code>~/Pictures/Screenshots/</code>.</li>
+  <li><b>Ekran kaydı:</b> bölge/pencere seçilir → tepsi çubuğu <b>"Başlıyor… 3-2-1"</b> → <b>Duraklat / Durdur / Sonlandır</b> → kayıt <code>~/Videos/Ekran Kayıtları/</code> (mp4; GIF'e çevirme seçeneği). Çubuk kaydedilen alanın dışındadır, videoya girmez.</li>
+  <li><b>Tepsi:</b> üst çubuktaki mavi simge (sağ tık) — aynı menü: alıntılar, ekran kaydı, gecikme, profiller, Ayarlar, Çıkış. Uygulama kapatılsa bile tepside kalır.</li>
+  <li><b>Ayarlar</b> (dişli): sekmeler Genel · Görünüm · Alıntı · Video · Kısayollar; profiller (Varsayılan + kayıtlı profiller).</li>
+  <li>Dosyalar: ayar <code>~/.config/ekran-alintisi/config.json</code> (Python sürümüyle ortak), log/önbellek <code>~/.cache/ekran-alintisi/</code>.</li>
+</ol>
+
+<h2>3. Sistem gereksinimleri</h2>
+<table>
+  <tr><th>Bileşen</th><th>Gereksinim</th><th>Not</th></tr>
+  <tr><td>Mimari</td><td>x86_64 (amd64)</td><td>Tek ikili; ARM için ayrı derleme gerekir.</td></tr>
+  <tr><td>İşletim sistemi (bu ikili)</td><td><b>Ubuntu 26.04+</b> (glibc ≥ 2.43)</td><td>İkili <code>GLIBC_2.43</code> sembolü kullanıyor; Ubuntu 26.04'te derlendi. Ubuntu 24.04 (glibc 2.39) ve öncesinde çalışmaz.</td></tr>
+  <tr><td>Daha geniş uyumluluk</td><td>Ubuntu 22.04 / Debian 12+ / Fedora 36+ / Mint 21+</td><td><b>Ubuntu 22.04 (glibc 2.35) tabanında yeniden derlenirse</b> (GitHub Actions <code>ubuntu-22.04</code> runner veya container). Dağıtım için önerilen düzeltme budur.</td></tr>
+  <tr><td>Masaüstü oturumu</td><td>GNOME 45+ (Wayland + XWayland)</td><td>Ekran yakalama/silinçsiz kare <code>org.gnome.Shell.Screencast</code>, renk seçici <code>PickColor</code>, kayıt <code>ScreencastArea</code>, pencere listesi GNOME Shell köprüsü/uzantısı ister. Uygulama pencere konumlandırma için XWayland'e zorlanır (Python sürümüyle aynı karar).</td></tr>
+  <tr><td>Servisler</td><td>xdg-desktop-portal + xdg-desktop-portal-gnome, PipeWire, D-Bus oturumu, mutter XWayland</td><td>GNOME masasütünde varsayılan gelir.</td></tr>
+  <tr><td>Paketler</td><td><code>libc6, libgl1, libegl1, libxkbcommon-x11-0, libx11-6, libxcursor1, libxrandr2, libxi6, ffmpeg, pipewire-bin</code></td><td>Deb <code>Depends</code> satırı bu paketleri ister; GNOME kurulu sistemlerde çoğu zaten vardır. ffmpeg kaydı mp4/webm'e çevirir + GIF üretir; <code>pw-record</code> (pipewire-bin) ses kaydı.</td></tr>
+  <tr><td>GPU</td><td>OpenGL 2.0+ (glow)</td><td>Yazılımsal GL ile de çalışır; test makinesinde GTX 1050 4 GB.</td></tr>
+  <tr><td>Bellek</td><td>~183 MB (boşta, ölçüm)</td><td>OCR çalışırken Python/EasyOCR süreci eklenir (~1–2 GB).</td></tr>
+  <tr><td>Disk</td><td>≈ 34 MB kurulum</td><td>+ alıntılar/videolar kullanıcı klasörlerinde.</td></tr>
+  <tr><td>Sistem tepsisi</td><td><code>ubuntu-appindicators@ubuntu.com</code> uzantısı (etkin)</td><td>StatusNotifierItem + dbusmenu. Yoksa uygulama çalışır, tepsi simgesi görünmez.</td></tr>
+  <tr><td>Pencere listesi (isteğe bağlı)</td><td><code>ea-windowlist@ekranalintisi.dev</code> GNOME uzantısı</td><td>"Uygulamadan alıntı" alt menüsü için; Wayland'da eklentiler ancak yeniden oturum açınca yüklenir.</td></tr>
+  <tr><td>OCR (isteğe bağlı)</td><td>Python 3 + venv + EasyOCR/torch (≈ 1.6 GB)</td><td>"Metin eylemleri" dışında hiçbir özellik buna bağlı değil; paketle "öneri" olarak konur, varsa çalışır.</td></tr>
+</table>
+
+<h2>4. Dağıtım süreci — araştırma özeti ve öneri</h2>
+<p>Linux masaüstünde 2025–26 pratiği: <b>yerel paket (.deb/.rpm)</b> dağıtımın kendi deposunda; <b>Flatpak (Flathub)</b> yazılım merkezinden kurulum + otomatik güncelleme; <b>AppImage</b> kurulum gerektirmeyen tek dosya. Araştırma bulguları: GNOME Platform runtime ≈ 600 MB–1.1 GB (ilk Flatpak uygulaması toplam ≈ 1.6 GB, sonrakiler paylaşır); AppImage'ın runtime'ı ≈ 1 MB; AppImage 2–5 MB RSS ekler; soğuk açılışta Flatpak +0.8 s, AppImage +0.4 s, Snap +3.7 s (SquashFS bağlama); Snap her sürümde tüm paketi yeniden indirir ve daemon ister. Bu uygulama için önerilen sıra: <b>GitHub Releases (.deb + AppImage)</b> → <b>Flathub</b> → istenirse PPA.</p>
+
+<svg viewBox="0 0 980 640" width="100%" style="max-width:980px;background:#1e2129;border:1px solid #2e3340;border-radius:10px">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#60cdff"/></marker>
+    <style>
+      .bx { fill:#262a35; stroke:#3a4152; rx:8; }
+      .bt { fill:#60cdff; font-size:12px; font-weight:700; }
+      .bd { fill:#c9d0de; font-size:11px; }
+      .lbl { fill:#8f97a8; font-size:10.5px; }
+      .ln { stroke:#60cdff; stroke-width:1.6; fill:none; marker-end:url(#ar); }
+      .acc { fill:#1b2a33; stroke:#60cdff; rx:8; }
+    </style>
+  </defs>
+
+  <!-- row 1: source -->
+  <rect class="bx acc" x="20" y="16" width="200" height="66"/>
+  <text class="bt" x="34" y="38">1 · Kaynak &amp; Sürüm</text>
+  <text class="bd" x="34" y="55">git deposu · semver (v1.0.0)</text>
+  <text class="bd" x="34" y="70">CHANGELOG · AppStream &lt;release&gt;</text>
+
+  <rect class="bx" x="270" y="16" width="210" height="66"/>
+  <text class="bt" x="284" y="38">2 · CI / Derleme</text>
+  <text class="bd" x="284" y="55">GitHub Actions · tag v* tetikler</text>
+  <text class="bd" x="284" y="70">cargo test (20) · build --release · strip</text>
+
+  <rect class="bx" x="530" y="16" width="200" height="66"/>
+  <text class="bt" x="544" y="38">3 · Bütünlük</text>
+  <text class="bd" x="544" y="55">SHA256SUMS · GPG imzalı tag</text>
+  <text class="bd" x="544" y="70">debsign / repo imzası</text>
+
+  <rect class="bx acc" x="780" y="16" width="180" height="66"/>
+  <text class="bt" x="794" y="38">4 · GitHub Release</text>
+  <text class="bd" x="794" y="55">.deb · .AppImage · .tar.gz</text>
+  <text class="bd" x="794" y="70">SHA256SUMS · sürüm notları</text>
+
+  <path class="ln" d="M220,49 C240,49 250,49 268,49"/>
+  <path class="ln" d="M480,49 C500,49 510,49 528,49"/>
+  <path class="ln" d="M730,49 C750,49 760,49 778,49"/>
+
+  <!-- packaging lanes -->
+  <path class="ln" d="M350,82 L350,112"/>
+  <rect class="bx" x="40" y="114" width="290" height="92"/>
+  <text class="bt" x="54" y="136">A · .deb (yerel paket)</text>
+  <text class="bd" x="54" y="153">dpkg-deb / nfpm · control Depends</text>
+  <text class="bd" x="54" y="168">/usr/bin · .desktop · hicolor 16–256 px</text>
+  <text class="bd" x="54" y="183">metainfo.xml (AppStream) · copyright</text>
+  <text class="lbl" x="54" y="198">8.5 MB indirme · 34 MB kurulu  (ölçüm)</text>
+
+  <rect class="bx" x="345" y="114" width="290" height="92"/>
+  <text class="bt" x="359" y="136">B · AppImage (tek dosya)</text>
+  <text class="bd" x="359" y="153">linuxdeploy → AppDir → appimagetool</text>
+  <text class="bd" x="359" y="168">runtime ~1 MB + squashfs · zsync güncelleme</text>
+  <text class="bd" x="359" y="183">glibc ana makineden gelir (2.43 şimdilik)</text>
+  <text class="lbl" x="359" y="198">≈ 10 MB tek dosya  (tahmin)</text>
+
+  <rect class="bx" x="650" y="114" width="310" height="92"/>
+  <text class="bt" x="664" y="136">C · Flatpak manifesti (Flathub)</text>
+  <text class="bd" x="664" y="153">org.gnome.Platform 50 runtime · app-id</text>
+  <text class="bd" x="664" y="168">flathub deposuna "new-pr" PR → bot, build</text>
+  <text class="bd" x="664" y="183">review → merge → flathub deposu oluşur</text>
+  <text class="lbl" x="664" y="198">app ≈ 10 MB + paylaşılan runtime ≈ 1.6 GB (ilk)</text>
+
+  <!-- lane arrows to release row -->
+  <path class="ln" d="M185,206 L185,250 L860,250 L860,282"/>
+  <path class="ln" d="M490,206 L490,250"/>
+  <path class="ln" d="M805,206 L805,250"/>
+
+  <!-- distribution channels row -->
+  <rect class="bx" x="20" y="284" width="300" height="92"/>
+  <text class="bt" x="34" y="306">5a · Web / GitHub Releases</text>
+  <text class="bd" x="34" y="323">indir → sudo apt install ./x.deb</text>
+  <text class="bd" x="34" y="338">veya chmod +x x.AppImage</text>
+  <text class="bd" x="34" y="353">güncelleme: elle yeni sürüm indirme</text>
+  <text class="lbl" x="34" y="368">kurulum gerektirmez; en geniş erişim</text>
+
+  <rect class="bx" x="340" y="284" width="300" height="92"/>
+  <text class="bt" x="354" y="306">5b · Flathub / Yazılım merkezi</text>
+  <text class="bd" x="354" y="323">flatpak install flathub …EkranAlintisi</text>
+  <text class="bd" x="354" y="338">gnome-software / Discover üzerinden arama</text>
+  <text class="bd" x="354" y="353">otomatik güncelleme: flatpak update</text>
+  <text class="lbl" x="354" y="368">sandbox + portal izinleri</text>
+
+  <rect class="bx" x="660" y="284" width="300" height="92"/>
+  <text class="bt" x="674" y="306">5c · PPA / apt deposu (opsiyonel)</text>
+  <text class="bd" x="674" y="323">deb + Release imzası → apt upgrade</text>
+  <text class="bd" x="674" y="338">uygulama deposu doğrudan</text>
+  <text class="bd" x="674" y="353">sürüm dağıtıcı deposuna girmek daha yavaş</text>
+  <text class="lbl" x="674" y="368">kendi apt reponu işletmek istersen</text>
+
+  <path class="ln" d="M170,376 L170,414"/>
+  <path class="ln" d="M490,376 L490,414"/>
+  <path class="ln" d="M810,376 L810,414"/>
+
+  <!-- user row -->
+  <rect class="bx acc" x="150" y="416" width="680" height="58"/>
+  <text class="bt" x="164" y="438">6 · Kullanıcı</text>
+  <text class="bd" x="164" y="455">Menüden "Ekran Alıntısı" · Süper+Shift+S · tepsi simgesi · ilk açılışta +Yeni → mod seçimi</text>
+  <text class="bd" x="164" y="469">Alıntılar: ~/Pictures/Screenshots · Kayıtlar: ~/Videos/Ekran Kayıtları · Ayar: ~/.config/ekran-alintisi</text>
+
+  <path class="ln" d="M490,474 L490,506"/>
+  <!-- feedback loop -->
+  <rect class="bx" x="300" y="508" width="380" height="52"/>
+  <text class="bt" x="314" y="530">7 · Geri bildirim &amp; güncelleme</text>
+  <text class="bd" x="314" y="547">GitHub issue/PR · yeni sürüm → 1'e döngü · telemetri yok</text>
+  <path class="ln" d="M300,534 L60,534 L60,50 L18,50"/>
+  <text class="lbl" x="70" y="528">düzeltme / yeni sürüm → kaynağa dönüş</text>
+</svg>
+
+<h2>5. Yayına çıkmadan önce yapılacaklar (bu raporla tespit edilenler)</h2>
+<table>
+  <tr><th>#</th><th>İş</th><th>Neden</th></tr>
+  <tr><td>1</td><td><b>glibc uyumluluğu:</b> ikiliyi Ubuntu 22.04 (glibc 2.35) tabanında derle (GitHub Actions <code>ubuntu-22.04</code> veya container).</td><td>Şu ikili <code>GLIBC_2.43</code> istiyor → yalnız Ubuntu 26.04+. Eski tabanda derleyince Ubuntu 22.04+, Debian 12+, Fedora 36+ çalışır.</td></tr>
+  <tr><td>2</td><td><code>packaging/</code> dizinini depoya ekle: <code>ekran-alintisi.desktop</code>, <code>ekran-alintisi.metainfo.xml</code> (AppStream, açıklama + ekran görüntüleri + lisans + sürüm geçmişi), hicolor ikon ağacı (16–512 px), <code>copyright</code>.</td><td>Flathub zorunlu tutuyor; yerel pakette de yazılım merkezinde görünmek için gerekli. <code>desktop-file-validate</code> ve <code>appstreamcli validate</code> CI'da koşmalı.</td></tr>
+  <tr><td>3</td><td>Lisans dosyası (LICENSE) ve README'de kurulum bölümü + ekran görüntüsü ekle.</td><td>Flathub ve paket depoları lisans/metadata ister; kullanıcı için de gerekli.</td></tr>
+  <tr><td>4</td><td><b>OCR'ı ayrı, isteğe bağlı paket yap</b> (ör. <code>ekran-alintisi-ocr</code> veya ilk kullanımda isteğe bağlı indirme).</td><td>160 MB'lık uygulamaya 1.6 GB'lık torch/venv eklemek zorunda kalmasın; OCR yoksa gerisi tam çalışıyor (zaten yalnız "Metin eylemleri" kullanıyor).</td></tr>
+  <tr><td>5</td><td>GNOME uzantısı <code>ea-windowlist</code>'i paketin parçası yap; açılışta kullanıcı dizinine kopyala, gerekirse "yeniden oturum açın" uyarısı ver.</td><td>"Uygulamadan alıntı" alt menüsü uzantıya bağlı.</td></tr>
+  <tr><td>6</td><td><b>Ses kaydedici sızıntısı:</b> <code>pw-record</code> alt sürecine <code>PR_SET_PDEATHSIG</code> ver; açılışta eski <code>~/.cache/ekran-alintisi/kayit/*</code> dizinlerini temizle.</td><td>Bugün 4.9 GB'lık sızıntı böyle oluştu (uygulama öldürülünce pw-record yaşamaya devam etti).</td></tr>
+  <tr><td>7</td><td>GitHub Actions <code>release.yml</code>: <code>v*</code> tag → test → build → strip → .deb (+ AppImage) → SHA256SUMS → GitHub Release; ayrı <code>flatpak.yml</code> manifest/tarayıcı.</td><td>Şemadaki 2→4 hattı; elle paketleme hatasını ortadan kaldırır.</td></tr>
+</table>
+
+<h3>Kaynaklar</h3>
+<ul class="src">
+  <li>Flathub — Requirements / Submission: docs.flathub.org/docs/for-app-authors/requirements · .../submission</li>
+  <li>GNOME Project Handbook — Making a Release: handbook.gnome.org/maintainers/making-a-release.html</li>
+  <li>AppImage docs — Concepts: docs.appimage.org/introduction/concepts.html</li>
+  <li>LinuxDistroFinder — Snap vs Flatpak vs AppImage: linuxdistrofinder.com/guides/snap-vs-flatpak-vs-appimage (boyut/başlatma karşılaştırmaları)</li>
+  <li>Botmonster — Flatpak vs Snap vs AppImage (2025): botmonster.com/self-hosting/flatpak-vs-snap-vs-appimage-definitive-linux-packaging-comparison</li>
+  <li>GNOME OS Preview yükleme tablosu (ilk Flatpak: GNOME Platform 1.1 GB + GL 470 MB): tuxai.dev/gnome-os-preview</li>
+  <li>linux-release-kit — CI/CD şablonu (deb + flatpak + checksum + publish): github.com/entro314-labs/linux-release-kit</li>
+</ul>
+
+</body>
+</html>
